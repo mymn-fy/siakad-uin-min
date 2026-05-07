@@ -6,6 +6,8 @@
 // @author       Ahmad Muhaimin
 // @match        https://siakad.uin-antasari.ac.id/
 // @match        https://siakad.uin-antasari.ac.id
+// @updateURL    https://raw.githubusercontent.com/mymn-fy/siakad-uin-min/main/siakad-redesign-min.user.js
+// @downloadURL  https://raw.githubusercontent.com/mymn-fy/siakad-uin-min/main/siakad-redesign-min.user.js
 // @grant        none
 // @run-at       document-end
 // ==/UserScript==
