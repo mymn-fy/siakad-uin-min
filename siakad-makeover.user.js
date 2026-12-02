@@ -1,8 +1,10 @@
 // ==UserScript==
 // @name         SIAKAD UIN Antasari - Login & Inner Redesign
-// @namespace    https://siakad.uin-antasari.ac.id/
+// @namespace    https://github.com/mymn-fy
 // @version      3.0.0
 // @description  Redesain halaman login dan halaman dalam SIAKAD UIN Antasari
+// @author       Ahmad Muhaimin
+// @license      MIT
 // @match        https://siakad.uin-antasari.ac.id/*
 // @grant        none
 // @run-at       document-start
@@ -735,6 +737,13 @@
         const menuBtn = document.getElementById('_sk-mobile-menu-btn');
         if (menuBtn) {
           menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+      }
+
+      function syncMobileViewportHeight() {
+        const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        if (document.documentElement) {
+          document.documentElement.style.setProperty('--sk-vvh', `${vh}px`);
         }
       }
     
@@ -2491,12 +2500,13 @@
               position: fixed !important;
               top: 0 !important;
               left: 0 !important;
-              bottom: 0 !important;
               width: 260px !important;
               max-width: 82vw !important;
               height: 100vh !important;
-              overflow-y: auto !important;
-              -webkit-overflow-scrolling: touch;
+              height: 100dvh !important;
+              height: var(--sk-vvh, 100dvh) !important;
+              max-height: var(--sk-vvh, 100dvh) !important;
+              overflow: hidden !important;
               z-index: 10050 !important;
               transform: translateX(-100%) !important;
               transition: transform 0.25s ease !important;
@@ -2653,11 +2663,18 @@
             .navbar-static-side #side-menu {
               display: flex !important;
               flex-direction: column !important;
-              min-height: 100vh;
+            }
+
+            .navbar-static-side .sidebar-collapse {
+              height: 100% !important;
+              min-height: 0 !important;
             }
     
             .navbar-static-side #side-menu {
-              flex: 1;
+              flex: 1 1 auto !important;
+              min-height: 0 !important;
+              overflow-y: auto !important;
+              -webkit-overflow-scrolling: touch;
               padding-top: 16px !important;
             }
     
@@ -2665,8 +2682,12 @@
             body.mini-navbar .navbar-static-side #side-menu > .nav-header,
             html._sk-collapsed .navbar-static-side #side-menu > .nav-header {
               order: 99;
-              margin-top: auto;
-              padding: 16px 18px !important;
+            position: sticky !important;
+            bottom: 0 !important;
+            z-index: 1;
+            flex-shrink: 0 !important;
+            margin-top: auto !important;
+            padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
               border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
               border-bottom: none !important;
               background: rgba(0, 0, 0, 0.16) !important;
@@ -3675,6 +3696,13 @@
       injectStyles();
     
       document.addEventListener('DOMContentLoaded', () => {
+        syncMobileViewportHeight();
+        window.addEventListener('resize', syncMobileViewportHeight);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', syncMobileViewportHeight);
+          window.visualViewport.addEventListener('scroll', syncMobileViewportHeight);
+        }
+
         syncSidebarClasses();
         injectFonts();
     
@@ -3914,6 +3942,7 @@
             e.preventDefault();
             e.stopPropagation();
             const isOpen = document.documentElement.classList.contains('_sk-mobile-nav-open');
+            if (!isOpen) syncMobileViewportHeight();
             setMobileNavOpen(!isOpen);
           });
           topNavbar.insertBefore(menuBtn, topNavbar.firstChild);
