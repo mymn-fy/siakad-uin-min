@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SIAKAD UIN Antasari – Dashboard & Inner UI Redesign
 // @namespace    https://github.com/mymn-fy
-// @version      2.5.4
+// @version      2.6.7
 // @description  Redesain modern minimalis halaman dalam SIAKAD UIN Antasari (Inspinia Bootstrap 3) senada dengan halaman login
 // @author       Ahmad Muhaimin
 // @match        https://siakad.uin-antasari.ac.id/mahasiswa/*
@@ -269,6 +269,11 @@
           display: none !important;
         }
 
+        ._sk-mobile-profile-photo,
+        ._sk-mobile-profile-meta {
+          display: none !important;
+        }
+
         body.mini-navbar .nav-header,
         html._sk-collapsed .nav-header {
           padding: 14px 10px !important;
@@ -279,7 +284,7 @@
 
         .logo-element {
           position: relative !important;
-          background: var(--sk-primary) !important;
+          background: rgba(255, 255, 255, 0.08) !important;
           color: #ffffff !important;
           font-weight: 700 !important;
           font-size: 14px !important;
@@ -288,7 +293,8 @@
           width: 46px !important;
           height: 44px !important;
           border-radius: 11px !important;
-          box-shadow: 0 4px 12px rgba(26, 79, 214, 0.35);
+          border: 1px solid rgba(255, 255, 255, 0.14) !important;
+          box-shadow: none !important;
           cursor: pointer !important;
           overflow: hidden;
           transition: all 0.2s ease;
@@ -301,7 +307,16 @@
           justify-content: center !important;
         }
 
-        .logo-element ._sk-logo-text,
+        .logo-element ._sk-logo-img {
+          position: absolute;
+          inset: 0;
+          width: 28px;
+          height: 28px;
+          margin: auto;
+          object-fit: contain;
+          transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+
         .logo-element ._sk-logo-open-icon {
           position: absolute;
           inset: 0;
@@ -318,10 +333,11 @@
 
         .logo-element:hover {
           background: #2563eb !important;
-          box-shadow: 0 6px 16px rgba(26, 79, 214, 0.48);
+          border-color: #2563eb !important;
+          box-shadow: none !important;
         }
 
-        .logo-element:hover ._sk-logo-text {
+        .logo-element:hover ._sk-logo-img {
           opacity: 0;
           transform: scale(0.85);
         }
@@ -406,7 +422,7 @@
         #side-menu > li._sk-current-page:not(:has(ul)) > a:focus {
           background-color: var(--sk-primary) !important;
           color: #ffffff !important;
-          box-shadow: 0 4px 12px rgba(26, 79, 214, 0.35) !important;
+          box-shadow: none !important;
         }
 
         body:not(.mini-navbar) #side-menu .nav-second-level {
@@ -480,7 +496,7 @@
         html._sk-collapsed #side-menu > li._sk-current-page > a:focus {
           background-color: var(--sk-primary) !important;
           color: #ffffff !important;
-          box-shadow: 0 4px 12px rgba(26, 79, 214, 0.35) !important;
+          box-shadow: none !important;
         }
 
         body.mini-navbar #side-menu > li.active:not(._sk-current-page) > a,
@@ -584,6 +600,71 @@
           display: flex !important;
           align-items: center !important;
           justify-content: flex-end !important;
+        }
+
+        ._sk-logout-modal {
+          position: fixed;
+          inset: 0;
+          z-index: 10060;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(13, 27, 51, 0.45);
+          backdrop-filter: blur(3px);
+        }
+
+        ._sk-logout-modal[hidden] {
+          display: none !important;
+        }
+
+        ._sk-logout-dialog {
+          width: calc(100% - 32px);
+          max-width: 360px;
+          padding: 22px;
+          border-radius: 16px;
+          background: #ffffff;
+          box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        ._sk-logout-dialog h2 {
+          margin: 0 0 8px;
+          color: #111827;
+          font-size: 18px;
+          font-weight: 700;
+        }
+
+        ._sk-logout-dialog p {
+          margin: 0;
+          color: #6b7280;
+          font-size: 14px;
+          line-height: 1.55;
+        }
+
+        ._sk-logout-actions {
+          display: flex;
+          gap: 10px;
+          margin-top: 22px;
+        }
+
+        ._sk-logout-actions button {
+          flex: 1;
+          min-height: 40px;
+          border: 0;
+          border-radius: 9px;
+          font: inherit;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        ._sk-logout-cancel {
+          background: #f3f4f6;
+          color: #374151;
+        }
+
+        ._sk-logout-confirm {
+          background: #dc2626;
+          color: #ffffff;
         }
 
         .navbar-static-top.white-bg::before,
@@ -769,7 +850,7 @@
           flex: 1;
           display: flex;
           flex-direction: column;
-          justify-content: space-between;
+          justify-content: flex-start !important;
           border-radius: 0 0 14px 14px;
         }
 
@@ -831,10 +912,12 @@
         ._sk-ip-chart-wrap {
           position: relative;
           width: 100%;
-          min-height: 235px;
+          flex: 1;
+          min-height: 250px;
           display: flex;
           align-items: center;
           justify-content: center;
+          margin-top: 8px;
         }
 
         ._sk-ip-svg {
@@ -853,8 +936,8 @@
         }
 
         ._sk-ip-node:hover ._sk-ip-point {
-          r: 6.5;
-          stroke-width: 3;
+          r: 4.5;
+          stroke-width: 2;
         }
 
         ._sk-ip-val-label {
@@ -1186,7 +1269,7 @@
         .tabs-container .nav-tabs.phone .btn-group > .btn.active {
           background-color: var(--sk-primary) !important;
           color: #ffffff !important;
-          box-shadow: 0 2px 8px rgba(26, 79, 214, 0.25) !important;
+          box-shadow: none !important;
         }
 
         .tabs-container .panel-body {
@@ -1316,6 +1399,25 @@
           transform: translateY(-1px);
         }
 
+        .btn,
+        .btn:hover,
+        .btn:focus,
+        .btn:active,
+        .btn.active,
+        .btn-primary,
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-primary:active,
+        .btn-primary.active,
+        .btn-success,
+        .btn-success:hover,
+        .btn-success:focus,
+        .btn-success:active,
+        .btn-success.active {
+          box-shadow: none !important;
+          outline: none !important;
+        }
+
         .btn-danger {
           background-color: #ef4444 !important;
           border-color: #ef4444 !important;
@@ -1372,7 +1474,7 @@
           background-color: var(--sk-primary) !important;
           color: #ffffff !important;
           font-weight: 600 !important;
-          box-shadow: 0 3px 10px rgba(26, 79, 214, 0.25) !important;
+          box-shadow: none !important;
         }
 
         #navigation.akunlist > li > a.active i,
@@ -1522,6 +1624,8 @@
         .form-control:focus {
           border-color: var(--sk-primary) !important;
           background-color: #ffffff !important;
+          box-shadow: none !important;
+          outline: none !important;
         }
 
         /* Pagination DataTables */
@@ -1581,8 +1685,123 @@
         }
       }
 
+      @media screen and (min-width: 769px) {
+        .navbar-static-top.white-bg {
+          height: 72px !important;
+          min-height: 72px !important;
+          box-sizing: border-box;
+          justify-content: space-between !important;
+          padding: 0 24px !important;
+        }
+
+        .nav-header {
+          height: 72px !important;
+          min-height: 72px !important;
+          max-height: 72px !important;
+          box-sizing: border-box !important;
+          overflow: hidden;
+          padding: 0 42px 0 14px !important;
+          display: flex !important;
+          align-items: center !important;
+          order: initial;
+        }
+
+        body.mini-navbar .nav-header,
+        html._sk-collapsed .nav-header {
+          padding: 0 !important;
+          justify-content: center !important;
+        }
+
+        .nav-header .profile-element {
+          display: flex !important;
+          align-items: center !important;
+          gap: 10px !important;
+          text-align: left !important;
+          width: 100%;
+          min-width: 0;
+        }
+
+        .nav-header .photo-f {
+          width: 36px !important;
+          height: 36px !important;
+          margin: 0 !important;
+          flex-shrink: 0;
+          border-radius: 50%;
+          border-width: 1.5px !important;
+        }
+
+        .nav-header .profile-element a.dropdown-toggle {
+          flex: 1;
+          min-width: 0;
+          text-align: left !important;
+        }
+
+        .nav-header .profile-element .clear {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          min-width: 0;
+          flex: 1;
+          text-align: left;
+        }
+
+        .nav-header .profile-element .block {
+          display: block;
+        }
+
+        .nav-header .profile-element strong {
+          display: block;
+          font-size: 12.5px !important;
+          font-weight: 700 !important;
+          line-height: 1.25 !important;
+          white-space: nowrap !important;
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
+          min-width: 0;
+        }
+
+        .nav-header .text-muted {
+          font-size: 11px !important;
+          line-height: 1.2 !important;
+          margin-top: 2px !important;
+        }
+
+        .nav-header #_sk-sidebar-close {
+          top: 50% !important;
+          right: 10px !important;
+          transform: translateY(-50%) !important;
+          width: 28px !important;
+          height: 28px !important;
+        }
+
+        ._sk-header-page-title {
+          font-size: 18px;
+          font-weight: 700;
+          color: var(--sk-text);
+          letter-spacing: -0.3px;
+          margin: 0;
+        }
+
+        .page-heading {
+          padding: 0 15px !important;
+        }
+
+        .page-heading h2,
+        .page-heading .breadcrumb {
+          display: none !important;
+        }
+
+        .page-heading .alert-warning {
+          margin-top: 18px !important;
+        }
+      }
+
       /* ── Optimasi Tampilan Mobile (<= 768px, Desktop & Print tidak terpengaruh) ── */
       @media screen and (max-width: 768px) {
+        ._sk-header-page-title {
+          display: none !important;
+        }
+
         html,
         body,
         #wrapper {
@@ -1765,11 +1984,140 @@
           background-color: rgba(255, 255, 255, 0.06) !important;
         }
 
+        .navbar-static-side .sidebar-collapse,
+        .navbar-static-side #side-menu {
+          display: flex !important;
+          flex-direction: column !important;
+          min-height: 100vh;
+        }
+
+        .navbar-static-side #side-menu {
+          flex: 1;
+          padding-top: 16px !important;
+        }
+
+        .navbar-static-side #side-menu > .nav-header,
+        body.mini-navbar .navbar-static-side #side-menu > .nav-header,
+        html._sk-collapsed .navbar-static-side #side-menu > .nav-header {
+          order: 99;
+          margin-top: auto;
+          padding: 16px 18px !important;
+          border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+          border-bottom: none !important;
+          background: rgba(0, 0, 0, 0.16) !important;
+        }
+
+        .navbar-static-side .nav-header .profile-element,
+        body.mini-navbar .navbar-static-side .nav-header .profile-element,
+        html._sk-collapsed .navbar-static-side .nav-header .profile-element {
+          display: flex !important;
+          align-items: center !important;
+          gap: 12px !important;
+          width: 100%;
+          text-align: left !important;
+        }
+
+        .navbar-static-side .nav-header .profile-element > :not(._sk-mobile-profile-photo):not(._sk-mobile-profile-meta),
+        body.mini-navbar .navbar-static-side .nav-header .profile-element > :not(._sk-mobile-profile-photo):not(._sk-mobile-profile-meta),
+        html._sk-collapsed .navbar-static-side .nav-header .profile-element > :not(._sk-mobile-profile-photo):not(._sk-mobile-profile-meta) {
+          display: none !important;
+        }
+
+        .navbar-static-side .nav-header ._sk-mobile-profile-photo,
+        body.mini-navbar .navbar-static-side .nav-header ._sk-mobile-profile-photo,
+        html._sk-collapsed .navbar-static-side .nav-header ._sk-mobile-profile-photo {
+          display: block !important;
+        }
+
+        .navbar-static-side .nav-header ._sk-mobile-profile-meta,
+        body.mini-navbar .navbar-static-side .nav-header ._sk-mobile-profile-meta,
+        html._sk-collapsed .navbar-static-side .nav-header ._sk-mobile-profile-meta {
+          display: flex !important;
+          flex-direction: column;
+          min-width: 0;
+          flex: 1;
+          text-align: left;
+        }
+
+        .navbar-static-side .nav-header ._sk-mobile-profile-name,
+        body.mini-navbar .navbar-static-side .nav-header ._sk-mobile-profile-name,
+        html._sk-collapsed .navbar-static-side .nav-header ._sk-mobile-profile-name {
+          color: #ffffff !important;
+          font-size: 13px !important;
+          font-weight: 700 !important;
+          line-height: 1.3;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .navbar-static-side .nav-header ._sk-mobile-profile-role,
+        body.mini-navbar .navbar-static-side .nav-header ._sk-mobile-profile-role,
+        html._sk-collapsed .navbar-static-side .nav-header ._sk-mobile-profile-role {
+          color: rgba(255, 255, 255, 0.65) !important;
+          font-size: 11.5px !important;
+          font-weight: 500;
+          margin-top: 2px;
+        }
+
+        .navbar-static-side .nav-header .photo-f,
+        body.mini-navbar .navbar-static-side .nav-header .photo-f,
+        html._sk-collapsed .navbar-static-side .nav-header .photo-f {
+          width: 42px !important;
+          height: 42px !important;
+          margin-bottom: 0 !important;
+          flex-shrink: 0;
+          border-radius: 50%;
+        }
+
+        body.mini-navbar .navbar-static-side .nav-header .profile-element strong,
+        html._sk-collapsed .navbar-static-side .nav-header .profile-element strong {
+          display: block !important;
+          font-size: 13.5px !important;
+          font-weight: 700;
+          color: #ffffff !important;
+          line-height: 1.25;
+        }
+
+        body.mini-navbar .navbar-static-side .nav-header .text-muted,
+        html._sk-collapsed .navbar-static-side .nav-header .text-muted {
+          display: block !important;
+          font-size: 12px !important;
+          color: rgba(255, 255, 255, 0.65) !important;
+          margin-top: 2px;
+        }
+
+        body.mini-navbar #_sk-sidebar-close,
+        html._sk-collapsed #_sk-sidebar-close,
+        body.mini-navbar ._sk-sidebar-close-btn,
+        html._sk-collapsed ._sk-sidebar-close-btn,
+        #_sk-sidebar-close,
+        ._sk-sidebar-close-btn {
+          display: none !important;
+        }
+
         /* 2. Top Navbar Mobile */
         .navbar-static-top.white-bg {
+          position: relative;
           justify-content: space-between !important;
           padding: 8px 12px !important;
           gap: 8px !important;
+        }
+
+        .navbar-top-links .welcome-message {
+          position: absolute !important;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          max-width: calc(100% - 104px);
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          pointer-events: none;
         }
 
         ._sk-mobile-menu-btn {
@@ -1844,6 +2192,10 @@
 
         .ibox-content {
           padding: 16px !important;
+        }
+
+        .ibox-content .crop {
+          margin-bottom: 14px !important;
         }
 
         ._sk-dash-row {
@@ -2304,7 +2656,7 @@
     const yRange = Math.max(0.5, yMax - yMin);
 
     const W = 460;
-    const H = 220;
+    const H = 245;
     const padL = 38;
     const padR = 22;
     const padT = 32;
@@ -2341,7 +2693,7 @@
 
     const pointsSvg = coords.map((c, idx) => {
       // Jika titik terlalu dekat batas bawah grafik, letakkan label IP di atas; jika di atas, tetap di atas dengan ruang padT=32
-      const labelY = (c.y - 11).toFixed(1);
+      const labelY = (c.y - 9).toFixed(1);
       return `
         <g class="_sk-ip-node" data-idx="${idx}">
           <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="15" fill="transparent" />
@@ -2351,13 +2703,13 @@
             y="${labelY}"
             text-anchor="middle"
             fill="#1e293b"
-            font-size="10.5"
+            font-size="10"
             font-weight="700"
             stroke="#ffffff"
             stroke-width="3"
             paint-order="stroke"
           >${c.ip.toFixed(2)}</text>
-          <circle class="_sk-ip-point" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#ffffff" stroke="#1a4fd6" stroke-width="2.5" />
+          <circle class="_sk-ip-point" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.8" fill="#ffffff" stroke="#1a4fd6" stroke-width="1.6" />
         </g>
       `;
     }).join('');
@@ -2369,7 +2721,7 @@
           <div class="_sk-ip-stat-val _sk-primary-txt">${ipkText}</div>
         </div>
         <div class="_sk-ip-stat-box">
-          <div class="_sk-ip-stat-label">IPS Terakhir</div>
+          <div class="_sk-ip-stat-label">IPS Saat Ini</div>
           <div class="_sk-ip-stat-val">${latestIp}</div>
         </div>
         <div class="_sk-ip-stat-box">
@@ -2388,7 +2740,7 @@
           </defs>
           ${gridSvg}
           <path d="${areaPath}" fill="url(#_skIpGrad)" />
-          <path d="${linePath}" fill="none" stroke="#1a4fd6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${linePath}" fill="none" stroke="#1a4fd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           ${xLabelsSvg}
           ${pointsSvg}
         </svg>
@@ -2666,6 +3018,93 @@
       document.head.appendChild(styleEl);
     }
 
+    const STUDENT_NAME_KEY = '_sk_student_name_v1';
+    const STUDENT_NIM_KEY = '_sk_student_nim_v1';
+    let studentNim = detectStudentNim();
+    if (studentNim) {
+      localStorage.setItem(STUDENT_NIM_KEY, studentNim);
+    } else {
+      studentNim = (localStorage.getItem(STUDENT_NIM_KEY) || '').trim();
+    }
+
+    const normalizeStudentName = (value) => {
+      const name = String(value || '')
+        .trim()
+        .replace(/^:+\s*/, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!name || ['image', 'mahasiswa'].includes(name.toLocaleLowerCase())) return '';
+
+      return name.toLocaleLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, separator, letter) =>
+        separator + letter.toUpperCase()
+      );
+    };
+    const extractStudentName = (doc) => {
+      const sidebarName = doc.querySelector('.nav-header .profile-element strong.font-bold');
+      if (sidebarName) {
+        const name = normalizeStudentName(sidebarName.textContent);
+        if (name) return name;
+      }
+
+      const dashboardName = doc.querySelector('.ibox-content .col-md-8 > h2');
+      if (dashboardName) {
+        const name = normalizeStudentName(dashboardName.textContent);
+        if (name) return name;
+      }
+
+      const rows = doc.querySelectorAll('tr');
+      for (const row of rows) {
+        const cells = row.cells;
+        if (cells.length < 2) continue;
+        const label = cells[0].textContent.replace(/[:\s]+/g, ' ').trim().toLowerCase();
+        if (label !== 'nama' && label !== 'nama mahasiswa') continue;
+
+        const name = normalizeStudentName(cells[cells.length - 1].textContent);
+        if (name) return name;
+      }
+
+      const profileName = doc.querySelector('.nav-header .profile-element strong, .profile-element strong');
+      if (profileName) {
+        const name = normalizeStudentName(profileName.textContent);
+        if (name) return name;
+      }
+
+      const headings = doc.querySelectorAll(
+        '.navbar-top-links .welcome-message, .page-heading h1, .page-heading h2, .page-heading h3, .page-heading, h1, h2, h3'
+      );
+      for (const heading of headings) {
+        const text = heading.textContent.replace(/\s+/g, ' ').trim();
+        const greeting = text.match(/^(?:selamat datang(?: kembali)?|halo|hai)(?:\s*[,!:]\s*|\s+)(.+)$/i);
+        const profileHeading = text.match(/^(?:nama(?: mahasiswa)?|profil mahasiswa|biodata mahasiswa)\s*[:\-–]\s*(.+)$/i);
+        const candidate = greeting ? greeting[1] : profileHeading ? profileHeading[1] : '';
+        if (/^(?:di|ke|pada)\s+/i.test(candidate)) continue;
+        const name = normalizeStudentName(candidate);
+        if (name) return name;
+      }
+
+      return '';
+    };
+    const updateStudentProfile = (name) => {
+      const profileElement = document.querySelector('.nav-header .profile-element');
+      if (profileElement && name) profileElement.title = name;
+
+      const displayValue = studentNim || name || 'Mahasiswa';
+      const desktopName = profileElement
+        ? profileElement.querySelector('strong.font-bold, strong')
+        : null;
+      if (desktopName) desktopName.textContent = displayValue;
+
+      const mobileName = document.querySelector('.nav-header ._sk-mobile-profile-name');
+      if (mobileName) mobileName.textContent = displayValue;
+    };
+
+    let studentName = extractStudentName(document);
+    if (!studentName) {
+      studentName = normalizeStudentName(localStorage.getItem(STUDENT_NAME_KEY));
+    }
+    if (studentName) localStorage.setItem(STUDENT_NAME_KEY, studentName);
+    else localStorage.removeItem(STUDENT_NAME_KEY);
+
     function tagTableColumnsForMobile(table) {
       if (!table || !table.tHead) return;
       const headerCells = Array.from(table.tHead.querySelectorAll('tr:first-child th'));
@@ -2815,6 +3254,23 @@
       topNavbar.insertBefore(menuBtn, topNavbar.firstChild);
     }
 
+    const pageTitle = document.querySelector('.page-heading h2')?.textContent.trim();
+    if (topNavbar && pageTitle) {
+      let pageTitleElement = topNavbar.querySelector('._sk-header-page-title');
+      if (!pageTitleElement) {
+        pageTitleElement = document.createElement('div');
+        pageTitleElement.className = '_sk-header-page-title';
+      }
+      pageTitleElement.textContent = pageTitle;
+
+      const topLinks = topNavbar.querySelector('.navbar-top-links');
+      if (topLinks) {
+        topNavbar.insertBefore(pageTitleElement, topLinks);
+      } else if (!pageTitleElement.parentElement) {
+        topNavbar.appendChild(pageTitleElement);
+      }
+    }
+
     const sideMenuEl = document.getElementById('side-menu');
     if (sideMenuEl) {
       sideMenuEl.addEventListener('click', (e) => {
@@ -2869,13 +3325,74 @@
       navHeader.appendChild(closeBtn);
     }
 
+    const profileElement = navHeader && navHeader.querySelector('.profile-element');
+    if (profileElement) {
+      const photo = profileElement.querySelector('.photo-f');
+      if (photo && !profileElement.querySelector('._sk-mobile-profile-photo')) {
+        const mobilePhoto = photo.cloneNode(true);
+        mobilePhoto.classList.add('_sk-mobile-profile-photo');
+        profileElement.appendChild(mobilePhoto);
+      }
+
+      let profileMeta = profileElement.querySelector('._sk-mobile-profile-meta');
+      if (!profileMeta) {
+        profileMeta = document.createElement('div');
+        profileMeta.className = '_sk-mobile-profile-meta';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = '_sk-mobile-profile-name';
+        profileMeta.appendChild(nameEl);
+
+        const roleEl = document.createElement('div');
+        roleEl.className = '_sk-mobile-profile-role';
+        roleEl.textContent = 'Mahasiswa';
+        profileMeta.appendChild(roleEl);
+
+        profileElement.appendChild(profileMeta);
+      }
+      updateStudentProfile(studentName);
+    }
+
+    if (!studentName) {
+      const fetchStudentName = async () => {
+        const profilePaths = [
+          '/mahasiswa/dashboard',
+          '/mahasiswa/biodata',
+          '/mahasiswa/datakhs',
+        ];
+        for (const path of profilePaths) {
+          try {
+            const response = await fetch(new URL(path, window.location.origin), {
+              credentials: 'include',
+            });
+            if (!response.ok) {
+              console.warn(`Gagal mengambil nama mahasiswa dari ${path}: HTTP ${response.status}`);
+              continue;
+            }
+
+            const html = await response.text();
+            const profileDoc = new DOMParser().parseFromString(html, 'text/html');
+            const fetchedName = extractStudentName(profileDoc);
+            if (!fetchedName) continue;
+
+            localStorage.setItem(STUDENT_NAME_KEY, fetchedName);
+            updateStudentProfile(fetchedName);
+            return;
+          } catch (error) {
+            console.warn(`Gagal mengambil nama mahasiswa dari ${path}.`, error);
+          }
+        }
+      };
+      fetchStudentName();
+    }
+
     const logoEl = document.querySelector('.logo-element');
     if (logoEl) {
       logoEl.title = 'Buka sidebar';
       logoEl.setAttribute('role', 'button');
       logoEl.setAttribute('tabindex', '0');
       logoEl.innerHTML = `
-        <span class="_sk-logo-text">UIN</span>
+        <img class="_sk-logo-img" src="https://idr-uin-min.vercel.app/logo-uin.png" alt="Logo UIN Antasari" />
         <span class="_sk-logo-open-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="3"/>
@@ -2911,6 +3428,7 @@
     // 6. Ubah tombol Log out menjadi ikon minimalis
     const logoutLink = document.querySelector('.navbar-top-links a[href*="/logout"]');
     if (logoutLink) {
+      const logoutHref = logoutLink.href;
       logoutLink.setAttribute('title', 'Keluar (Log out)');
       logoutLink.setAttribute('aria-label', 'Keluar (Log out)');
       logoutLink.innerHTML = `
@@ -2920,6 +3438,45 @@
           <line x1="21" y1="12" x2="9" y2="12"/>
         </svg>
       `;
+
+      const logoutModal = document.createElement('div');
+      logoutModal.className = '_sk-logout-modal';
+      logoutModal.hidden = true;
+      logoutModal.innerHTML = `
+        <div class="_sk-logout-dialog" role="dialog" aria-modal="true" aria-labelledby="_sk-logout-title" aria-describedby="_sk-logout-description">
+          <h2 id="_sk-logout-title">Keluar dari SIAKAD?</h2>
+          <p id="_sk-logout-description">Sesi login Anda akan diakhiri dan Anda harus masuk kembali untuk mengakses layanan akademik.</p>
+          <div class="_sk-logout-actions">
+            <button type="button" class="_sk-logout-cancel">Batal</button>
+            <button type="button" class="_sk-logout-confirm">Ya, Keluar</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(logoutModal);
+
+      const cancelLogout = logoutModal.querySelector('._sk-logout-cancel');
+      const confirmLogout = logoutModal.querySelector('._sk-logout-confirm');
+      const closeLogoutModal = () => {
+        logoutModal.hidden = true;
+      };
+
+      logoutLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        logoutModal.hidden = false;
+        cancelLogout.focus();
+      });
+      cancelLogout.addEventListener('click', closeLogoutModal);
+      confirmLogout.addEventListener('click', () => {
+        window.location.href = logoutHref;
+      });
+      logoutModal.addEventListener('click', (e) => {
+        if (e.target === logoutModal) closeLogoutModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !logoutModal.hidden) {
+          closeLogoutModal();
+        }
+      });
     }
 
     // 7. Kustomisasi Khusus Halaman Dashboard:
