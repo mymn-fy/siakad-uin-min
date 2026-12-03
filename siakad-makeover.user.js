@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SIAKAD UIN Antasari - Login & Inner Redesign
 // @namespace    https://github.com/mymn-fy
-// @version      3.3.0
+// @version      3.4.0
 // @description  Redesain halaman login dan halaman dalam SIAKAD UIN Antasari
 // @author       Ahmad Muhaimin
 // @license      MIT
@@ -2438,11 +2438,19 @@
     
             /* ── Footer ── */
             .footer {
+              position: relative !important;
+              bottom: auto !important;
+              left: auto !important;
+              right: auto !important;
+              width: 100% !important;
+              margin-top: 24px !important;
               background: transparent !important;
               border-top: 1px solid var(--sk-border) !important;
               color: var(--sk-muted) !important;
               font-size: 12.5px;
-              padding: 14px 20px !important;
+              padding: 16px 20px !important;
+              clear: both !important;
+              z-index: 1 !important;
             }
     
             .footer a {
@@ -2606,6 +2614,11 @@
               margin-left: 0 !important;
               width: 100% !important;
               max-width: 100% !important;
+              height: auto !important;
+              min-height: 100dvh !important;
+              overflow-x: hidden !important;
+              overflow-y: visible !important;
+              padding-bottom: 12px !important;
             }
     
             .navbar-static-side,
@@ -2981,6 +2994,23 @@
             .wrapper-content {
               padding: 12px 10px 24px !important;
               overflow-x: hidden;
+            }
+
+            .wrapper.wrapper-content,
+            .wrapper-content {
+              padding-bottom: 16px !important;
+            }
+
+            .footer {
+              position: relative !important;
+              bottom: auto !important;
+              left: auto !important;
+              right: auto !important;
+              width: 100% !important;
+              margin-top: 24px !important;
+              padding: 16px 20px !important;
+              clear: both !important;
+              z-index: 1 !important;
             }
     
             .ibox {
