@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SIAKAD UIN Antasari - Login & Inner Redesign
 // @namespace    https://github.com/mymn-fy
-// @version      3.0.0
+// @version      3.3.0
 // @description  Redesain halaman login dan halaman dalam SIAKAD UIN Antasari
 // @author       Ahmad Muhaimin
 // @license      MIT
@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  const path = window.location.pathname;
+  const cleanPath = window.location.pathname.replace(/\/+/g, '/');
 
   function runLoginRedesign() {
     'use strict';
@@ -745,6 +745,104 @@
         if (document.documentElement) {
           document.documentElement.style.setProperty('--sk-vvh', `${vh}px`);
         }
+      }
+
+      function initMobileProfileTabs() {
+        const tabsContainer = document.querySelector('.tabs-container');
+        if (!tabsContainer || tabsContainer.querySelector('._sk-mobile-tab-select')) return;
+
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        if (isMobile) {
+          let previous = tabsContainer.previousElementSibling;
+          while (previous && previous.tagName === 'BR') {
+            const emptyLine = previous;
+            previous = previous.previousElementSibling;
+            emptyLine.remove();
+          }
+        }
+
+        const navContainers = Array.from(tabsContainer.querySelectorAll('.nav-tabs, .nav-tabs2'));
+        if (!navContainers.length) return;
+        navContainers.sort((a, b) => {
+          const aPreferred = isMobile
+            ? a.matches('.nav-tabs.phone')
+            : a.matches('.nav-tabs2.desktop');
+          const bPreferred = isMobile
+            ? b.matches('.nav-tabs.phone')
+            : b.matches('.nav-tabs2.desktop');
+          return Number(bPreferred) - Number(aPreferred);
+        });
+
+        const tabs = [];
+        const seenTabs = new Set();
+        navContainers.forEach((nav) => {
+          nav.querySelectorAll('a, button, .btn').forEach((control) => {
+            const label = (control.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!label) return;
+
+            const target = control.getAttribute('data-target')
+              || control.getAttribute('data-bs-target')
+              || control.getAttribute('href')
+              || '';
+            const controls = control.getAttribute('aria-controls') || '';
+            const key = target.startsWith('#') && target.length > 1
+              ? `target:${target}`
+              : controls
+                ? `controls:${controls}`
+                : `label:${label.toLocaleLowerCase()}`;
+            if (seenTabs.has(key)) return;
+            seenTabs.add(key);
+            tabs.push({ control, label, target, controls });
+          });
+        });
+        if (!tabs.length) return;
+
+        const select = document.createElement('select');
+        select.className = 'form-control _sk-mobile-tab-select';
+        select.setAttribute('aria-label', 'Pilih bagian Biodata');
+        tabs.forEach((tab, index) => {
+          const option = document.createElement('option');
+          option.value = String(index);
+          option.textContent = tab.label;
+          select.appendChild(option);
+        });
+
+        const isActive = (control) =>
+          control.classList.contains('active')
+          || control.getAttribute('aria-selected') === 'true'
+          || Boolean(control.closest('li') && control.closest('li').classList.contains('active'));
+        const syncSelection = () => {
+          const activeIndex = tabs.findIndex((tab) => isActive(tab.control));
+          if (activeIndex >= 0) select.value = String(activeIndex);
+        };
+        syncSelection();
+
+        select.addEventListener('change', () => {
+          const tab = tabs[Number(select.value)];
+          if (tab) tab.control.click();
+        });
+
+        const firstPane = tabs
+          .map((tab) => {
+            const targetId = tab.controls
+              || (tab.target.includes('#') ? tab.target.slice(tab.target.lastIndexOf('#') + 1) : '');
+            return targetId ? document.getElementById(targetId) : null;
+          })
+          .find((pane) => pane && tabsContainer.contains(pane));
+        const content = tabsContainer.querySelector('.tab-content, [role="tabpanel"]')
+          || firstPane;
+        if (content && content.parentNode) {
+          content.parentNode.insertBefore(select, content);
+        } else {
+          navContainers[navContainers.length - 1].insertAdjacentElement('afterend', select);
+        }
+
+        const tabObserver = new MutationObserver(syncSelection);
+        tabObserver.observe(tabsContainer, {
+          attributes: true,
+          attributeFilter: ['class', 'aria-selected'],
+          subtree: true,
+        });
       }
     
       // ── Nonaktifkan seluruh style & modifikasi saat Print berlangsung ──────────
@@ -1945,7 +2043,7 @@
               color: #ffffff !important;
               box-shadow: none !important;
             }
-    
+
             .tabs-container .panel-body {
               border: none !important;
               padding: 8px 0 !important;
@@ -2467,6 +2565,23 @@
     
             .page-heading .alert-warning {
               margin-top: 18px !important;
+            }
+
+            .tabs-container .nav-tabs,
+            .tabs-container .nav-tabs2,
+            .tabs-container .nav-tabs .btn-group,
+            .tabs-container .nav-tabs2 .btn-group {
+              display: inline-flex !important;
+              width: auto !important;
+              max-width: 100%;
+              align-items: center;
+              gap: 4px;
+              padding: 5px;
+              border-radius: 10px;
+            }
+
+            ._sk-mobile-tab-select {
+              display: none !important;
             }
           }
     
@@ -3101,19 +3216,41 @@
             }
     
             /* Halaman Edit Profil (.tabs-container & #form) */
-            .tabs-container .nav-tabs2 .btn-group,
-            .tabs-container .nav-tabs.phone .btn-group {
-              display: flex !important;
-              flex-wrap: nowrap !important;
-              overflow-x: auto !important;
-              -webkit-overflow-scrolling: touch;
-              gap: 6px;
+            .tabs-container {
+              min-height: 0 !important;
+              height: auto !important;
+              margin-top: 0 !important;
+              padding-top: 0 !important;
             }
-    
-            .tabs-container .nav-tabs2 .btn-group > .btn,
-            .tabs-container .nav-tabs.phone .btn-group > .btn {
-              flex: 0 0 auto !important;
-              white-space: nowrap !important;
+
+            .tabs-container .panel-body,
+            .tabs-container .tab-content {
+              min-height: 0 !important;
+              height: auto !important;
+              margin-top: 0 !important;
+              padding-top: 0 !important;
+            }
+
+            .tabs-container > br {
+              display: none !important;
+            }
+
+            .tabs-container .nav-tabs,
+            .tabs-container .nav-tabs2 {
+              display: none !important;
+            }
+
+            .tabs-container ._sk-mobile-tab-select {
+              display: block !important;
+              width: 100% !important;
+              height: 42px !important;
+              font-weight: 600 !important;
+              font-size: 13.5px !important;
+              border-radius: 10px !important;
+              background-color: #f3f5f8 !important;
+              border: 1px solid #e2e8f0 !important;
+              color: #0f172a !important;
+              margin-bottom: 16px !important;
             }
     
             #tab-1 .panel-body > .col-lg-8,
@@ -3696,6 +3833,13 @@
       injectStyles();
     
       document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.ibox-content a[href*="//mahasiswa/"]').forEach((link) => {
+          const href = link.getAttribute('href') || '';
+          const cleanHref = href.replace(/(^|[^:])\/{2,}(?=mahasiswa\/)/g, '$1/');
+          if (cleanHref !== href) link.setAttribute('href', cleanHref);
+        });
+        initMobileProfileTabs();
+
         syncMobileViewportHeight();
         window.addEventListener('resize', syncMobileViewportHeight);
         if (window.visualViewport) {
@@ -4309,7 +4453,7 @@
       });
   }
 
-  if (/^\/(index\.php\/)?mahasiswa\//i.test(path)) {
+  if (/^\/(index\.php\/)?mahasiswa\//i.test(cleanPath)) {
     runInnerRedesign();
   } else {
     runLoginRedesign();
