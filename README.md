@@ -1,69 +1,52 @@
-# SIAKAD UIN Antasari – UI Redesign 🎓
+# SIAKAD UIN Antasari – Login & Inner Redesign
 
-Sebuah **UserScript** untuk merombak ulang (redesign) tampilan halaman login Sistem Informasi Akademik (SIAKAD) UIN Antasari Banjarmasin menjadi lebih modern, responsif, dan elegan tanpa mengubah atau merusak sistem keamanan bawaan dari website aslinya.
+Userscript untuk memperbarui tampilan halaman login dan halaman dalam SIAKAD UIN Antasari. Script berjalan pada `https://siakad.uin-antasari.ac.id/` dan mempertahankan alur serta fungsi bawaan situs.
 
----
+## Pemasangan
 
-## 📸 Perbandingan Tampilan (Before & After)
+### Install melalui Greasy Fork
 
-Berikut adalah perbandingan tampilan halaman login sebelum dan sesudah dipasangi script ini:
+1. Pasang ekstensi userscript seperti [Tampermonkey](https://www.tampermonkey.net/) atau [Violentmonkey](https://violentmonkey.github.io/) di browser.
+2. Buka halaman [SIAKAD UIN Antasari - Login & Inner Redesign di Greasy Fork](https://greasyfork.org/id/scripts/608580-siakad-uin-antasari-login-inner-redesign).
+3. Pilih **Install this script** dan konfirmasi pemasangan pada ekstensi.
+4. Buka atau muat ulang situs SIAKAD UIN Antasari.
 
-### Sebelum
+### Install manual
 
-![Tampilan Lama](images/login-desk-uin.png)
+Jika ingin memasang dari salinan repositori, buka dashboard ekstensi userscript, buat script baru, salin isi [`siakad-makeover.user.js`](./siakad-makeover.user.js), lalu simpan.
 
-### Sesudah
+## Tampilan Dashboard
 
-![Tampilan Baru](images/login-desk-min.png)
+Berikut perbandingan tampilan Dashboard sebelum dan sesudah makeover:
 
----
+### Sebelum makeover
 
-## ✨ Fitur Utama
+![Tampilan Dashboard sebelum makeover](images/before.png)
 
-- **Desain Split Layout Modern**: Membagi layar menjadi 2 bagian (foto kampus dan form login) yang estetik.
-- **Toggle Password**: Menambahkan tombol untuk menampilkan/menyembunyikan kata sandi (Show/Hide Password).
-- **Aman (Proxy Submit)**: Form baru hanya bertindak sebagai antarmuka pengguna (UI). Data tetap dikirim melalui form asli website secara _background_ sehingga sistem keamanan seperti reCAPTCHA atau CSRF Token tidak rusak.
-- **Mendukung Pop-up Bawaan**: Pop-up error (seperti SweetAlert/Toastr) dari website asli akan tetap muncul di atas desain baru ini.
-- **Responsif**: Tampilan akan otomatis menyesuaikan menjadi satu kolom (hanya form) jika diakses melalui layar kecil/HP.
+### Sesudah makeover
 
----
+![Tampilan Dashboard setelah makeover](images/after.png)
 
-## 🚀 Cara Pemasangan (Instalasi)
+## Tampilan halaman login
 
-Karena ini adalah _UserScript_, Anda memerlukan ekstensi browser (seperti Tampermonkey atau Violentmonkey) agar script ini bisa berjalan secara otomatis saat Anda membuka web SIAKAD.
+![Halaman login sebelum makeover](images/login-desk-uin.png)
 
-### Langkah 1: Install Ekstensi Manager Script
+![Halaman login setelah makeover](images/login-desk-min.png)
 
-Pilih dan pasang salah satu ekstensi berikut di browser Anda:
+## Fitur
 
-- **Google Chrome / Edge / Brave:** Install Tampermonkey atau Violentmonkey.
-- **Mozilla Firefox:** Install Tampermonkey atau Violentmonkey.
+- **Redesain login** dengan layout modern, tombol tampil/sembunyikan password, dan tampilan responsif.
+- **Redesain halaman dalam SIAKAD**, termasuk Dashboard dan tampilan kartu yang lebih rapi.
+- **Dashboard akademik** dengan ringkasan progres SKS, grafik Indeks Prestasi, dan nilai terbaru saat data tersedia.
+- **Navigasi responsif** dengan sidebar yang dapat dibuka sebagai drawer pada perangkat mobile.
+- **Pemilih tab Biodata untuk mobile** yang mengikuti tab aktif dan mengaktifkan tab asli saat pilihan diganti.
+- **Perbaikan routing** untuk halaman mahasiswa yang dibuka dengan garis miring ganda, serta normalisasi tautan mahasiswa terkait.
+- **Dukungan cetak**: halaman khusus cetak tetap menggunakan tampilan aslinya.
 
-### Langkah 2: Install Script Redesign
+## Kustomisasi
 
-1. Buka dashboard Tampermonkey/Violentmonkey Anda dan klik tombol **"Create a new script"** (Buat skrip baru).
-2. Hapus semua kode bawaan yang ada di editor.
-3. _Copy_ seluruh isi dari file `siakad-redesign-min.user.js` yang ada di repositori ini, lalu _Paste_ ke dalam editor tersebut.
-4. Simpan script (klik menu **File > Save** atau tekan `Ctrl + S`).
+Warna dan foto kampus pada halaman login dapat diubah pada objek `CONFIG` di fungsi `runLoginRedesign()` dalam [`siakad-makeover.user.js`](./siakad-makeover.user.js).
 
-### Langkah 3: Selesai! 🎉
+## Lisensi
 
-Buka https://siakad.uin-antasari.ac.id/ dan nikmati tampilan login yang baru!
-
----
-
-## 🛠️ Kustomisasi
-
-Anda dapat mengubah warna utama dan foto kampus dengan mudah dengan mengedit bagian `CONFIG` pada baris atas di dalam script:
-
-```javascript
-const CONFIG = {
-  campusImage: "URL_FOTO_KAMPUS_ANDA_DI_SINI",
-  primaryColor: "#1a4fd6", // Warna tombol masuk
-  accentColor: "#84cc16", // Warna garis kecil di atas judul
-};
-```
-
-## 📜 Lisensi
-
-Proyek ini bebas digunakan dan dimodifikasi untuk tujuan pembelajaran dan kustomisasi pribadi.
+MIT
