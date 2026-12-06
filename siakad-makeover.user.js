@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SIAKAD UIN Antasari - Login & Inner Redesign
 // @namespace    https://github.com/mymn-fy
-// @version      3.4.0
+// @version      3.5.0
 // @description  Redesain halaman login dan halaman dalam SIAKAD UIN Antasari
 // @author       Ahmad Muhaimin
 // @license      MIT
@@ -1634,17 +1634,112 @@
             ._sk-ip-header-link {
               font-size: 12px;
               font-weight: 600;
-              color: var(--sk-primary) !important;
+              color: #1a4fd6 !important;
               text-decoration: none !important;
-              padding: 4px 10px;
-              border-radius: 7px;
-              background: var(--sk-primary-soft);
+              padding: 6px 12px !important;
+              border: none !important;
+              border-radius: 8px !important;
+              background: #eff4ff !important;
+              box-shadow: none !important;
               transition: all 0.15s ease;
             }
     
-            ._sk-ip-header-link:hover {
-              background: var(--sk-primary);
+            ._sk-ip-header-link:hover,
+            ._sk-ip-header-link:focus {
+              background: #1a4fd6 !important;
               color: #ffffff !important;
+              box-shadow: none !important;
+            }
+
+            ._sk-account-card {
+              background: #f8fafc !important;
+              border: 1px solid #e2e8f0 !important;
+              border-radius: 10px !important;
+              padding: 12px 14px !important;
+              margin-top: 12px !important;
+            }
+
+            ._sk-account-card-header,
+            ._sk-account-row,
+            ._sk-account-value-group {
+              display: flex !important;
+              align-items: center !important;
+            }
+
+            ._sk-account-card-header,
+            ._sk-account-row {
+              justify-content: space-between !important;
+              gap: 10px !important;
+            }
+
+            ._sk-account-card-header {
+              margin-bottom: 10px !important;
+              font-size: 11.5px !important;
+              font-weight: 700 !important;
+              color: #334155 !important;
+            }
+
+            ._sk-account-card-header a {
+              color: #1a4fd6 !important;
+              font-size: 11.5px !important;
+              font-weight: 600 !important;
+              text-decoration: none !important;
+              white-space: nowrap;
+            }
+
+            ._sk-account-row {
+              padding: 6px 0 !important;
+              border-top: 1px solid #e2e8f0 !important;
+              font-size: 12px !important;
+            }
+
+            ._sk-account-label {
+              flex: 0 0 88px !important;
+              color: #64748b !important;
+            }
+
+            ._sk-account-value-group {
+              justify-content: flex-end !important;
+              gap: 7px !important;
+              min-width: 0 !important;
+              flex-wrap: wrap !important;
+            }
+
+            ._sk-account-value {
+              flex: 1 1 auto !important;
+              min-width: 0 !important;
+              color: #334155 !important;
+              font-size: 12px !important;
+              overflow-wrap: anywhere !important;
+              text-align: right !important;
+            }
+
+            ._sk-account-action {
+              flex: 0 0 auto !important;
+              width: 28px !important;
+              height: 28px !important;
+              padding: 0 !important;
+              display: inline-flex !important;
+              align-items: center !important;
+              justify-content: center !important;
+              background: #ffffff !important;
+              color: #475569 !important;
+              border: 1px solid #e2e8f0 !important;
+              border-radius: 7px !important;
+              box-shadow: none !important;
+              cursor: pointer !important;
+            }
+
+            ._sk-account-action svg {
+              width: 14px;
+              height: 14px;
+              display: block;
+            }
+
+            ._sk-account-note {
+              margin-top: 4px !important;
+              color: #64748b !important;
+              font-size: 11px !important;
             }
     
             ._sk-ip-stats {
@@ -1768,7 +1863,7 @@
               padding: 36px 16px;
             }
     
-            /* ── Widget Progres Kelulusan (di bawah tombol Edit Profil kartu Data) ── */
+            /* ── Widget Progres Kelulusan pada kartu Data ── */
             ._sk-grad-widget {
               border-top: 1px solid #f1f5f9;
               padding-top: 16px;
@@ -1805,20 +1900,24 @@
               line-height: 1.3;
             }
     
-            ._sk-grad-track {
+            ._sk-grad-chart {
               width: 100%;
-              height: 10px;
-              border-radius: 999px;
-              background: #e5e7eb;
+              height: 95px;
+              margin-top: 10px;
               overflow: hidden;
+              border-radius: 10px;
             }
     
-            ._sk-grad-fill {
-              height: 100%;
-              width: 0%;
-              border-radius: 999px;
-              background: #16a34a;
-              transition: width 0.4s ease;
+            ._sk-grad-svg {
+              display: block;
+              width: 100%;
+              height: 95px;
+            }
+
+            ._sk-grad-svg ._sk-grad-grid {
+              stroke: #e2e8f0;
+              stroke-width: 1;
+              stroke-dasharray: 3 3;
             }
     
             /* ── Kartu Nilai Terbaru Semester Ini ── */
@@ -3630,7 +3729,7 @@
       }
     
       // ── Render Widget Progres Kelulusan (di Kartu Data) ─────────────────────────
-      function renderGraduationProgress(container, totalSks) {
+      function renderGraduationProgress(container, totalSks, semesterPoints = []) {
         if (!container) return;
     
         const hasSks = totalSks !== null && totalSks !== undefined && !Number.isNaN(Number(totalSks));
@@ -3638,8 +3737,89 @@
         const pct = Math.min(100, (sksValue / TARGET_SKS_LULUS) * 100);
         const pctText = `${pct.toFixed(1).replace('.', ',')}%`;
         const subText = hasSks ? `${sksValue} dari ${TARGET_SKS_LULUS} SKS` : `Memuat dari ${TARGET_SKS_LULUS} SKS...`;
-    
-        if (!container.querySelector('._sk-grad-fill')) {
+        const history = (Array.isArray(semesterPoints) ? semesterPoints : [])
+          .filter((point) => point && Number.isFinite(Number(point.sks)) && Number(point.sks) > 0)
+          .map((point) => ({
+            code: String(point.code || ''),
+            sks: Number(point.sks),
+          }))
+          .sort((a, b) => (parseInt(a.code, 10) || 0) - (parseInt(b.code, 10) || 0));
+        let cumulativeSks = 0;
+        const cumulativePoints = history.map((point) => {
+          const previousSks = cumulativeSks;
+          cumulativeSks += point.sks;
+          return {
+            current: Math.min(TARGET_SKS_LULUS, cumulativeSks),
+            previous: Math.min(TARGET_SKS_LULUS, previousSks),
+          };
+        });
+
+        const width = 420;
+        const height = 95;
+        const sidePadding = 7;
+        const topPadding = 9;
+        const baseline = 87;
+        const coordinates = cumulativePoints.map((point, index) => {
+          const x = cumulativePoints.length === 1
+            ? width - sidePadding
+            : sidePadding + (index / (cumulativePoints.length - 1)) * (width - sidePadding * 2);
+          const toY = (value) => baseline - (value / TARGET_SKS_LULUS) * (baseline - topPadding);
+          return {
+            x,
+            currentY: toY(point.current),
+            previousY: toY(point.previous),
+          };
+        });
+        const smoothPath = (points, yKey) => {
+          if (!points.length) return '';
+          let path = `M ${points[0].x.toFixed(2)} ${points[0][yKey].toFixed(2)}`;
+          for (let index = 0; index < points.length - 1; index += 1) {
+            const previous = points[index - 1] || points[index];
+            const start = points[index];
+            const end = points[index + 1];
+            const next = points[index + 2] || end;
+            const control1X = start.x + (end.x - previous.x) / 6;
+            const control1Y = start[yKey] + (end[yKey] - previous[yKey]) / 6;
+            const control2X = end.x - (next.x - start.x) / 6;
+            const control2Y = end[yKey] - (next[yKey] - start[yKey]) / 6;
+            path += ` C ${control1X.toFixed(2)} ${control1Y.toFixed(2)}, ${control2X.toFixed(2)} ${control2Y.toFixed(2)}, ${end.x.toFixed(2)} ${end[yKey].toFixed(2)}`;
+          }
+          return path;
+        };
+        const mainLine = smoothPath(coordinates, 'currentY');
+        const secondaryLine = smoothPath(coordinates, 'previousY');
+        const areaPath = (line) => {
+          if (!line || !coordinates.length) return '';
+          const first = coordinates[0];
+          const last = coordinates[coordinates.length - 1];
+          return `${line} L ${last.x.toFixed(2)} ${baseline} L ${first.x.toFixed(2)} ${baseline} Z`;
+        };
+        const mainArea = areaPath(mainLine);
+        const secondaryArea = areaPath(secondaryLine);
+        const lastPoint = coordinates[coordinates.length - 1];
+        const svg = `
+          <svg class="_sk-grad-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="_skGradMain" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a4fd6" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#1a4fd6" stop-opacity="0.02" />
+              </linearGradient>
+              <linearGradient id="_skGradSecondary" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.01" />
+              </linearGradient>
+            </defs>
+            <line class="_sk-grad-grid" x1="0" y1="35" x2="${width}" y2="35" />
+            <line class="_sk-grad-grid" x1="0" y1="61" x2="${width}" y2="61" />
+            ${secondaryArea ? `<path d="${secondaryArea}" fill="url(#_skGradSecondary)" />` : ''}
+            ${mainArea ? `<path d="${mainArea}" fill="url(#_skGradMain)" />` : ''}
+            ${secondaryLine ? `<path d="${secondaryLine}" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+            ${mainLine ? `<path d="${mainLine}" fill="none" stroke="#1a4fd6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+            ${lastPoint ? `<circle cx="${lastPoint.x.toFixed(2)}" cy="${lastPoint.currentY.toFixed(2)}" r="3" fill="#1a4fd6" />` : ''}
+          </svg>
+        `;
+
+        if (!container.querySelector('._sk-grad-svg')) {
           container.innerHTML = `
             <div class="_sk-grad-header">
               <div>
@@ -3648,24 +3828,23 @@
               </div>
               <div class="_sk-grad-pct"></div>
             </div>
-            <div class="_sk-grad-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div class="_sk-grad-fill"></div>
-            </div>
+            <div class="_sk-grad-chart"></div>
           `;
         }
     
         const subEl = container.querySelector('._sk-grad-sub');
         const pctEl = container.querySelector('._sk-grad-pct');
-        const trackEl = container.querySelector('._sk-grad-track');
-        const fillEl = container.querySelector('._sk-grad-fill');
+        const chartEl = container.querySelector('._sk-grad-chart');
     
         if (subEl) subEl.textContent = subText;
         if (pctEl) pctEl.textContent = pctText;
-        if (trackEl) trackEl.setAttribute('aria-valuenow', pct.toFixed(1));
-        if (fillEl) {
-          requestAnimationFrame(() => {
-            fillEl.style.width = `${pct.toFixed(1)}%`;
-          });
+        if (chartEl) {
+          chartEl.innerHTML = svg;
+          chartEl.setAttribute(
+            'aria-label',
+            `Grafik tren SKS kumulatif per semester, ${sksValue} dari ${TARGET_SKS_LULUS} SKS`
+          );
+          chartEl.setAttribute('role', 'img');
         }
       }
     
@@ -3811,7 +3990,11 @@
             const targetUrl = khsHref || 'https://siakad.uin-antasari.ac.id/mahasiswa/datakhs';
             chartContainer.innerHTML = `<div class="_sk-ip-empty">Belum ada data Indeks Prestasi yang dapat ditampilkan. <a href="${targetUrl}">Buka halaman KHS</a></div>`;
           }
-          renderGraduationProgress(gradWidget, chartData.totalSks ?? (officialSummary ? officialSummary.totalSks : 0));
+          renderGraduationProgress(
+            gradWidget,
+            chartData.totalSks ?? (officialSummary ? officialSummary.totalSks : 0),
+            chartData.points
+          );
           renderLatestGrades(gradesBody, gradesTermPill, chartData.latestTermGrades, true);
           return;
         }
@@ -4354,6 +4537,26 @@
           .find((el) => el.textContent.trim() === 'Data');
     
         if (dataTitle) {
+          const setImportantStyles = (element, styles) => {
+            Object.entries(styles).forEach(([property, value]) => {
+              element.style.setProperty(property, value, 'important');
+            });
+          };
+          const setDashboardHeaderStyles = (header) => {
+            if (!header) return;
+            setImportantStyles(header, {
+              display: 'flex',
+              'align-items': 'center',
+              'justify-content': 'space-between',
+              'min-height': '54px',
+              padding: '12px 20px',
+              'border-bottom': '1px solid #eef2f6',
+              'box-sizing': 'border-box',
+            });
+          };
+          const dataHeader = dataTitle.closest('.ibox-title');
+          setDashboardHeaderStyles(dataHeader);
+
           const titlesToHide = [
             'Berita dan Pengumuman',
             'Akun',
@@ -4381,30 +4584,253 @@
             dataCol.className = 'col-lg-6 col-md-6';
             mainRow.classList.add('_sk-dash-row');
     
-            // 7a. Widget Progres Kelulusan di bawah tombol Edit Profil pada kartu Data
+            // 7a. Widget Progres Kelulusan pada kartu Data
             const dataContent = dataIbox.querySelector('.ibox-content');
             let gradWidget = null;
             if (dataContent) {
               dataContent.classList.add('_sk-data-content');
+
+              const profileLink = dataContent.querySelector('a[href*="editprofile"]')
+                || Array.from(dataContent.querySelectorAll('a, button')).find((el) =>
+                  /edit\s*profil/i.test(el.textContent || '')
+                );
+              if (profileLink && dataHeader) {
+                const profileLinkParent = profileLink.parentElement;
+                profileLink.classList.remove('btn', 'btn-sm', 'btn-primary');
+                profileLink.classList.add('_sk-ip-header-link');
+                dataHeader.appendChild(profileLink);
+                if (profileLinkParent && profileLinkParent !== dataContent
+                  && !profileLinkParent.children.length
+                  && !(profileLinkParent.textContent || '').trim()) {
+                  profileLinkParent.remove();
+                }
+              }
+
+              const identityColumn = dataContent.querySelector('.col-md-8');
+              if (identityColumn) {
+                const studentName = identityColumn.querySelector('h2');
+                if (studentName) {
+                  setImportantStyles(studentName, {
+                    'font-size': '17px',
+                    'font-weight': '700',
+                    margin: '0 0 4px 0',
+                    color: '#0f172a',
+                  });
+                }
+
+                identityColumn.querySelectorAll('p').forEach((line) => {
+                  if (/nim\b|email/i.test(line.textContent || '')) {
+                    setImportantStyles(line, {
+                      'font-size': '13px',
+                      color: '#475569',
+                      margin: '0 0 3px 0',
+                    });
+                  }
+                });
+                if (!identityColumn.querySelector('p')) {
+                  Array.from(identityColumn.children).forEach((line) => {
+                    if (line !== studentName && /nim\b|email/i.test(line.textContent || '')) {
+                      setImportantStyles(line, {
+                        'font-size': '13px',
+                        color: '#475569',
+                        margin: '0 0 3px 0',
+                      });
+                    }
+                  });
+                }
+
+                identityColumn.querySelectorAll('hr').forEach((rule) => {
+                  if (rule.previousElementSibling
+                    && rule.previousElementSibling.tagName === 'HR') {
+                    rule.remove();
+                  }
+                });
+              }
+
+              const credentialTables = new Set();
+              const emailRows = [];
+              const passwordRows = [];
+              dataContent.querySelectorAll('h4').forEach((heading) => {
+                const headingText = (heading.textContent || '').replace(/\s+/g, ' ').trim();
+                if (/email institusi untuk akses ke google workspace/i.test(headingText)) {
+                  heading.remove();
+                }
+              });
+              dataContent.querySelectorAll('table tr').forEach((row) => {
+                const rowText = (row.textContent || '').replace(/\s+/g, ' ').trim();
+                if (/email\s*[:\-]?\s*(?:institusi|institutional)/i.test(rowText)
+                  || /[\w.+-]+@mhs\.uin-antasari\.ac\.id/i.test(rowText)) {
+                  emailRows.push(row);
+                  if (row.closest('table')) credentialTables.add(row.closest('table'));
+                }
+                if (/password\s*[:\-]?\s*awal/i.test(rowText)) {
+                  passwordRows.push(row);
+                  if (row.closest('table')) credentialTables.add(row.closest('table'));
+                }
+              });
+              const passwordCell = dataContent.querySelector('#td-pass');
+              const passwordRow = passwordCell && passwordCell.closest('tr');
+              if (passwordRow && !passwordRows.includes(passwordRow)) {
+                passwordRows.push(passwordRow);
+                if (passwordRow.closest('table')) credentialTables.add(passwordRow.closest('table'));
+              }
+
+              const rowValue = (row) => {
+                const text = (row.textContent || '').replace(/\s+/g, ' ').trim();
+                const field = row.querySelector('input, textarea');
+                if (field && field.value) return field.value.trim();
+                const address = text.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);
+                if (address) return address[0];
+                const cells = Array.from(row.cells || []);
+                const labelPattern = /email\s*[:\-]?\s*(?:institusi|institutional)?/i;
+                const labelIndex = cells.findIndex((cell) => labelPattern.test(cell.textContent || ''));
+                const candidates = cells.filter((cell, index) => index !== labelIndex);
+                for (const cell of candidates) {
+                  const field = cell.querySelector('input, textarea');
+                  const value = field ? field.value : (cell.textContent || '').trim();
+                  if (value) return value;
+                }
+                if (cells.length === 1) {
+                  return cells[0].textContent
+                    .replace(/^\s*email\s*[:\-]?\s*(?:institusi|institutional)?\s*/i, '')
+                    .trim();
+                }
+                return '';
+              };
+
+              const institutionalEmail = emailRows.map(rowValue).find(Boolean) || '';
+              const passwordCode = dataContent.querySelector('#td-pass code');
+              const initialPassword = passwordCode ? passwordCode.textContent.trim() : '';
+
+              if (credentialTables.size) {
+                const infoCard = document.createElement('section');
+                infoCard.className = '_sk-account-card';
+                infoCard.setAttribute('aria-label', 'Informasi akun institusi');
+
+                const cardHeader = document.createElement('div');
+                cardHeader.className = '_sk-account-card-header';
+                const cardTitle = document.createElement('span');
+                cardTitle.textContent = 'Email Institusi';
+                const workspaceLink = document.createElement('a');
+                workspaceLink.href = 'https://mail.google.com/';
+                workspaceLink.target = '_blank';
+                workspaceLink.rel = 'noopener noreferrer';
+                workspaceLink.textContent = 'Google Workspace ↗';
+                cardHeader.append(cardTitle, workspaceLink);
+                infoCard.appendChild(cardHeader);
+
+                const makeRow = (labelText, valueText) => {
+                  const row = document.createElement('div');
+                  row.className = '_sk-account-row';
+                  const label = document.createElement('span');
+                  label.className = '_sk-account-label';
+                  label.textContent = labelText;
+                  const valueGroup = document.createElement('div');
+                  valueGroup.className = '_sk-account-value-group';
+                  const value = document.createElement('span');
+                  value.className = '_sk-account-value';
+                  value.textContent = valueText || 'Tidak tersedia';
+                  valueGroup.appendChild(value);
+                  row.append(label, valueGroup);
+                  infoCard.appendChild(row);
+                };
+                const makeIcon = (name) => {
+                  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                  svg.setAttribute('viewBox', '0 0 24 24');
+                  svg.setAttribute('width', '14');
+                  svg.setAttribute('height', '14');
+                  svg.setAttribute('fill', 'none');
+                  svg.setAttribute('stroke', 'currentColor');
+                  svg.setAttribute('stroke-width', '2');
+                  svg.setAttribute('stroke-linecap', 'round');
+                  svg.setAttribute('stroke-linejoin', 'round');
+                  const addPath = (d) => {
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', d);
+                    svg.appendChild(path);
+                  };
+                  if (name === 'eye') {
+                    addPath('M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z');
+                    const pupil = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    pupil.setAttribute('cx', '12');
+                    pupil.setAttribute('cy', '12');
+                    pupil.setAttribute('r', '3');
+                    svg.appendChild(pupil);
+                  } else if (name === 'eye-off') {
+                    addPath('M3 3l18 18');
+                    addPath('M10.6 10.6a2 2 0 0 0 2.8 2.8');
+                    addPath('M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.5 17.5 0 0 1-3.1 3.8');
+                    addPath('M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 3.2-.5');
+                  }
+                  return svg;
+                };
+                const setActionIcon = (button, name, title, ariaLabel) => {
+                  button.replaceChildren(makeIcon(name));
+                  button.title = title;
+                  button.setAttribute('aria-label', ariaLabel);
+                };
+                const makeAction = (iconName, title, ariaLabel) => {
+                  const button = document.createElement('button');
+                  button.type = 'button';
+                  button.className = '_sk-account-action';
+                  setActionIcon(button, iconName, title, ariaLabel);
+                  return button;
+                };
+                makeRow('Email', institutionalEmail);
+
+                const passwordValue = document.createElement('span');
+                passwordValue.className = '_sk-account-value';
+                passwordValue.textContent = initialPassword ? '•••••••••••' : 'Tidak tersedia';
+                const passwordRow = document.createElement('div');
+                passwordRow.className = '_sk-account-row';
+                const passwordLabel = document.createElement('span');
+                passwordLabel.className = '_sk-account-label';
+                passwordLabel.textContent = 'Password Awal';
+                const passwordActions = document.createElement('div');
+                passwordActions.className = '_sk-account-value-group';
+                const revealButton = makeAction('eye', 'Tampilkan password awal', 'Tampilkan password awal');
+                let passwordVisible = false;
+                revealButton.disabled = !initialPassword;
+                revealButton.addEventListener('click', () => {
+                  passwordVisible = !passwordVisible;
+                  passwordValue.textContent = passwordVisible ? initialPassword : '•••••••••••';
+                  setActionIcon(
+                    revealButton,
+                    passwordVisible ? 'eye-off' : 'eye',
+                    passwordVisible ? 'Sembunyikan password awal' : 'Tampilkan password awal',
+                    passwordVisible ? 'Sembunyikan password awal' : 'Tampilkan password awal'
+                  );
+                });
+                passwordActions.append(passwordValue, revealButton);
+                passwordRow.append(passwordLabel, passwordActions);
+                infoCard.appendChild(passwordRow);
+
+                const note = document.createElement('div');
+                note.className = '_sk-account-note';
+                note.textContent = 'Segera ubah password awal jika belum';
+                infoCard.appendChild(note);
+
+                const insertionTable = Array.from(credentialTables).slice(-1)[0];
+                if (insertionTable.parentElement) {
+                  insertionTable.insertAdjacentElement('afterend', infoCard);
+                } else {
+                  dataContent.appendChild(infoCard);
+                }
+                credentialTables.forEach((table) => {
+                  table.querySelectorAll('tr').forEach((row) => {
+                    if (emailRows.includes(row) || passwordRows.includes(row)) row.remove();
+                  });
+                  const hasDataRows = Array.from(table.querySelectorAll('tr')).some((row) =>
+                    row.querySelector('td') && (row.textContent || '').trim()
+                  );
+                  if (!hasDataRows) table.remove();
+                });
+              }
+
               gradWidget = document.createElement('div');
               gradWidget.id = '_sk-grad-widget';
               gradWidget.className = '_sk-grad-widget';
-    
-              const editProfilBtn =
-                Array.from(dataContent.querySelectorAll('a, button')).find((el) =>
-                  /edit\s*profil/i.test(el.textContent || '')
-                ) || dataContent.querySelector('a.btn, button.btn');
-    
-              if (editProfilBtn) {
-                let anchor = editProfilBtn;
-                while (anchor.parentElement && anchor.parentElement !== dataContent) {
-                  anchor = anchor.parentElement;
-                }
-                anchor.insertAdjacentElement('afterend', gradWidget);
-              } else {
-                dataContent.appendChild(gradWidget);
-              }
-    
+              dataContent.appendChild(gradWidget);
               renderGraduationProgress(gradWidget, null);
             }
     
@@ -4431,6 +4857,7 @@
                 </div>
               </div>
             `;
+            setDashboardHeaderStyles(chartCol.querySelector('.ibox-title'));
             mainRow.appendChild(chartCol);
     
             // 7b. Kartu "Nilai Terbaru Semester Ini" di baris bawah (lebar penuh col-lg-12)
@@ -4464,8 +4891,9 @@
                 if (cached.points && cached.points.length > 0) {
                   renderIpChart(chartBody, cached);
                 }
-                if (cached.totalSks !== null && cached.totalSks !== undefined) {
-                  renderGraduationProgress(gradWidget, cached.totalSks);
+                if ((cached.totalSks !== null && cached.totalSks !== undefined)
+                  || Array.isArray(cached.points)) {
+                  renderGraduationProgress(gradWidget, cached.totalSks, cached.points);
                 }
                 if (cached.latestTermGrades) {
                   renderLatestGrades(gradesBody, gradesTermPill, cached.latestTermGrades, false);
