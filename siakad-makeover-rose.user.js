@@ -498,8 +498,8 @@
                 align-items: stretch;
                 background: linear-gradient(
                   180deg,
-                  rgba(255, 255, 255, 0.88) 0%,
-                  rgba(255, 255, 255, 0.98) 22%,
+                  rgba(255, 255, 255, 0.97) 0%,
+                  #ffffff 22%,
                   #ffffff 100%
                 );
                 backdrop-filter: blur(16px);

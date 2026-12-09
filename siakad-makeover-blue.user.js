@@ -510,8 +510,8 @@
                 align-items: stretch;
                 background: linear-gradient(
                   180deg,
-                  rgba(255, 255, 255, 0.86) 0%,
-                  rgba(255, 255, 255, 0.97) 22%,
+                  rgba(255, 255, 255, 0.97) 0%,
+                  #ffffff 22%,
                   #ffffff 100%
                 );
                 backdrop-filter: blur(16px);
